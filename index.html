@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  width:100vw;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff4e8a,#8e2de2,#ff758c);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* Hearts Background */
+.hearts{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:0;
+}
+
+.heart{
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:white;
+  transform:rotate(45deg);
+  animation:float 8s linear infinite;
+  opacity:0.7;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:white;
+  border-radius:50%;
+}
+
+.heart::before{ top:-8px; left:0; }
+.heart::after{ left:-8px; top:0; }
+
+@keyframes float{
+  0%{ transform:translateY(100vh) rotate(45deg); opacity:0; }
+  50%{ opacity:1; }
+  100%{ transform:translateY(-10vh) rotate(45deg); opacity:0; }
+}
+
+/* Slider */
+.slider{
+  width:100%;
+  height:100%;
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Card */
+.card{
+  position:absolute;
+  width:90%;
+  max-width:420px;
+  height:80%;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(25px);
+  border-radius:35px;
+  box-shadow:0 0 60px rgba(255,255,255,0.4);
+  color:white;
+  padding:30px;
+  text-align:center;
+
+  opacity:0;
+  transform:translateX(120%);
+  transition:0.6s ease;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.card.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* Glow */
+.card{
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ box-shadow:0 0 20px #fff inset; }
+  to{ box-shadow:0 0 55px #ffb6e6 inset; }
+}
+
+h1{
+  font-size:26px;
+  margin-bottom:15px;
+}
+
+h2{
+  font-size:20px;
+  margin:10px 0;
+}
+
+.details{
+  font-size:15px;
+  line-height:1.7;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#e91e63;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<div class="hearts" id="hearts"></div>
+
+<script>
+const heartsContainer=document.getElementById("hearts");
+
+for(let i=0;i<30;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(4+Math.random()*6)+"s";
+  heartsContainer.appendChild(heart);
+}
+</script>
+
+<!-- Slides -->
+<div class="slider">
+
+  <!-- Slide 1 -->
+  <div class="card active">
+    <h1>💍 AAKAS ❤️ GARIMA</h1>
+    <div class="details">
+      Wedding Celebration Invitation
+    </div>
+    <button onclick="nextSlide()">Start</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="card">
+    <h2>💛 Haldi</h2>
+    <div class="details">
+      📅 10 JULY 2026<br>
+      ⏰ 10:00 AM<br>
+      📍 Home Lawn
+    </div>
+
+    <h2>💚 Mehndi</h2>
+    <div class="details">
+      📅 10 JULY 2026<br>
+      ⏰ 07:00 PM<br>
+      📍 GROOM'S Residance
+    </div>
+
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="card">
+    <h2>🎉 Party</h2>
+    <div class="details">
+      📅 10 july 2026<br>
+      ⏰ 07:00 PM<br>
+      📍 CJP-2 NEW Shilampur house no.126
+    </div>
+
+    <h2>🧡 Bhaat</h2>
+    <div class="details">
+      📅 11 july 2026<br>
+      ⏰ 07:00 PM<br>
+      📍 groom house
+    </div>
+
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="card">
+    <h2>💒 Wedding</h2>
+    <div class="details">
+      📅 12 july 2026<br>
+      ⏰ 03:00 PM<br>
+      📍 Saini chopal, ward no 14, kharkhoda, sonipat
+    </div>
+
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <!-- Slide 5 (Final Credit Slide) -->
+  <div class="card">
+    <h2>👰 Bride & 🤵 Groom</h2>
+    <div class="details">
+      Rahul ❤️ Priya
+    </div>
+
+    <h2>👨‍👩‍👧‍👦 Family</h2>
+    <div class="details">
+      With blessings of our Parents,<br>
+      Brothers & Sisters
+    </div>
+
+    <h2>✨ Shayari</h2>
+    <div class="details">
+      “Mohabbat ka safar hai ye,<br>
+      Duaon ka asar hai ye,<br>
+      Aap sab ki shubhkamnayein,<br>
+      Hamari zindagi ka ghar hai ye.” ❤️
+    </div>
+
+    <h2>👨‍💻 Created By</h2>
+    <div class="details">
+      Jeet Saini
+    </div>
+
+    <button onclick="restart()">Restart</button>
+  </div>
+
+</div>
+
+<script>
+
+let current=0;
+const cards=document.querySelectorAll(".card");
+
+function showSlide(index){
+  cards.forEach(c=>c.classList.remove("active"));
+  cards[index].classList.add("active");
+}
+
+function nextSlide(){
+  current++;
+  if(current>=cards.length) current=cards.length-1;
+  showSlide(current);
+}
+
+function restart(){
+  current=0;
+  showSlide(current);
+}
+
+</script>
+
+</body>
+</html>
